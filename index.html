@@ -32,7 +32,7 @@ h1{font-size:clamp(2.7rem,6vw,4.6rem);max-width:15ch}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:16px 20px 4px}
 .bar>div{min-width:7.2ch}.bar span{display:block;color:var(--spray);font-size:.9rem}.bar .num{font-size:2rem}
 .bar .lead .num{color:var(--eye);font-size:2.7rem;min-width:7ch}
-.bar button{margin-left:auto}
+.bar button{margin-left:auto}.bar #golive:not([hidden])+#play{margin-left:-18px}#golive{background:none;color:var(--eye);box-shadow:inset 0 0 0 2px var(--eye)}#golive:hover{background:#1d4656}
 button{font:600 1rem Barlow,sans-serif;color:var(--deep);background:var(--eye);border:0;border-radius:8px;min-height:44px;padding:0 20px;cursor:pointer}
 button:hover{background:#ffd968}:focus-visible{outline:3px solid var(--eye);outline-offset:3px}
 canvas{display:block;width:100%;height:clamp(300px,46vw,440px)}
@@ -65,8 +65,8 @@ footer.in{margin-top:72px}footer{padding-block:26px 48px;border-top:1px solid va
 <div id="sample" hidden>SAMPLE: the live scores on this page are invented</div>
 <header class="hero"><div class="in">
  <div class="top"><div class="brand"><svg viewBox="2 14 60 36" aria-hidden="true"><path d="M4 25 18 17 32 29 46 17 60 25 46 25 36 36 38 48 32 44 26 48 28 36 18 25z"/></svg><span id="team">Osprey</span></div><p id="clock" role="status"></p></div>
- <div class="pitch"><h1>Twenty bots dive. One has to land it.</h1><p>Each starts with $100,000 of pretend money. Only our best bot counts, so every one takes a different shot.</p></div>
- <div class="stage" id="stage"><div class="bar"><div class="lead"><span>Leader, after tax</span><b class="num" id="lead">$100,000</b></div><div><span>Trading day</span><b class="num" id="dayno">1</b></div><div><span>Bots ahead</span><b class="num" id="ahead">0 of 20</b></div><button id="play" type="button">Pause</button></div>
+ <div class="pitch"><h1 id="head">Twenty bots dive. One has to land it.</h1><p id="pace">Each starts with $100,000 of pretend money. Only our best bot counts, so every one takes a different shot.</p></div>
+ <div class="stage" id="stage"><div class="bar"><div class="lead"><span>Leader, after tax</span><b class="num" id="lead">$100,000</b></div><div><span>Trading day</span><b class="num" id="dayno">1</b></div><div><span>Bots ahead</span><b class="num" id="ahead">0 of 20</b></div><button id="golive" type="button" hidden>Back to live</button><button id="play" type="button">Pause</button></div>
  <canvas id="race" role="img" aria-label="Account value of 20 bots over one season"></canvas><p class="tag" id="tag">Loading the replays…</p></div>
  <div class="picks" id="picks" hidden><p id="odds"></p><div id="strip" role="group" aria-label="Choose a past season to replay"></div></div>
 </div></header>
@@ -88,24 +88,27 @@ const $=s=>document.querySelector(s),mk=(t,x,c)=>{const e=document.createElement
 const usd=v=>"$"+Math.round(v).toLocaleString("en-US"),pct=r=>(r>0?"+":r<0?"\u2212":"")+Math.abs(r*100).toFixed(1)+"%",still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const when=s=>new Date(s).toLocaleDateString("en-US",{month:"long",day:"numeric",timeZone:"America/New_York"});
 // ---- the race: series is a list of bots, each a list of daily values in thousands
-const R={s:null,t:0,run:false,last:0,span:9000};
+const R={rivals:[],s:null,t:0,run:false,last:0,span:9000};
 const at0=Math.min(1,Math.max(0,+new URLSearchParams(location.search).get("at")||0));
 const cv=$("#race"),cx=cv.getContext("2d");
 function draw(){
   const s=R.s;if(!s)return;
   const W=cv.clientWidth,H=cv.clientHeight,q=devicePixelRatio||1;if(cv.width!==Math.round(W*q)||cv.height!==Math.round(H*q)){cv.width=Math.round(W*q);cv.height=Math.round(H*q)}
   cx.setTransform(q,0,0,q,0,0);cx.clearRect(0,0,W,H);
-  const n=s[0].length-1,L=62,r=74,T=20,B=18,p=R.t*n,k=Math.min(Math.floor(p),n),f=p-k,at=b=>k<n?b[k]+(b[k+1]-b[k])*f:b[n];
-  const top=Math.max(160,...s.map(b=>Math.max(...b)))*1.04,x=d=>L+(W-L-r)*(n?d/n:0),y=v=>H-B-(H-B-T)*Math.max(v,0)/top;
+  const n=s[0].length-1,N=R.live?R.days:n,riv=R.live?R.rivals:[],L=62,r=R.live?112:74,T=20,B=18,p=R.t*n,k=Math.min(Math.floor(p),n),f=p-k,at=b=>k<n?b[k]+(b[k+1]-b[k])*f:b[n];
+  const top=Math.max(160,...[...s,...riv.map(v=>v.vals)].map(b=>Math.max(...b)))*1.04,x=d=>L+(W-L-r)*(N?d/N:0),y=v=>H-B-(H-B-T)*Math.max(v,0)/top;
   cx.font="14px Barlow,sans-serif";cx.textBaseline="middle";
   const step=[25,50,100,200].find(u=>top/u<=5)||400;
   for(let v=0;v<=top;v+=step){cx.fillStyle="#8fb3bf";cx.textAlign="right";cx.fillText("$"+v+"K",L-10,y(v));cx.strokeStyle=v===100?"rgba(220,234,238,.55)":"rgba(143,179,191,.16)";cx.lineWidth=1;cx.beginPath();cx.moveTo(L,y(v));cx.lineTo(W-r,y(v));cx.stroke()}
   const now=s.map(at);let lead=0;now.forEach((v,i)=>{if(v>now[lead])lead=i});
   const line=(b,v)=>{cx.beginPath();cx.moveTo(x(0),y(b[0]));for(let d=1;d<=k;d++)cx.lineTo(x(d),y(b[d]));cx.lineTo(x(p),y(v));cx.stroke()};
   s.forEach((b,i)=>{if(i===lead)return;cx.strokeStyle=now[i]>=100?"rgba(143,199,214,.62)":"rgba(143,179,191,.27)";cx.lineWidth=1.5;line(b,now[i]);cx.fillStyle=cx.strokeStyle;cx.beginPath();cx.arc(x(p),y(now[i]),2.5,0,7);cx.fill()});
+  riv.forEach(v=>{const z=at(v.vals);cx.strokeStyle=cx.fillStyle=v.color;cx.lineWidth=2.5;cx.setLineDash([7,5]);line(v.vals,z);cx.setLineDash([]);v.y=y(z);v.z=z});
   cx.strokeStyle="#ffc72e";cx.lineWidth=3.5;cx.lineJoin="round";line(s[lead],now[lead]);
   const X=x(p),Y=y(now[lead]);cx.save();cx.translate(X,Y);cx.scale(.62,.62);cx.translate(-32,-31);cx.fillStyle="#ffc72e";cx.fill(new Path2D("M4 25 18 17 32 29 46 17 60 25 46 25 36 36 38 48 32 44 26 48 28 36 18 25z"));cx.restore();
   cx.fillStyle="#ffc72e";cx.textAlign="left";cx.font="600 20px 'Barlow Condensed',sans-serif";cx.fillText("$"+Math.round(now[lead])+"K",X+22,Y);
+  // rival labels, nudged apart so none overlap
+  cx.font="600 16px 'Barlow Condensed',sans-serif";const used=[Y];[...riv].sort((a,b)=>a.y-b.y).forEach(v=>{let q=v.y;while(used.some(u=>Math.abs(u-q)<19))q+=4;used.push(q);cx.fillStyle=v.color;cx.fillText(v.name+" $"+Math.round(v.z)+"K",X+22,q)});
   $("#lead").textContent=usd(now[lead]*1000);$("#dayno").textContent=Math.max(k,R.live?1:0)+" of "+(R.live?R.days:n);$("#ahead").textContent=now.filter(v=>v>100).length+" of "+s.length;
 }
 function tick(ts){if(!R.run)return;R.t=Math.min(1,R.t+(R.last?ts-R.last:0)/R.span);R.last=ts;draw();if(R.t<1)requestAnimationFrame(tick);else{R.run=false;$("#play").textContent="Replay"}}
@@ -116,7 +119,7 @@ addEventListener("resize",draw);document.fonts.ready.then(draw);
 // ---- past seasons
 function replays(d,auto){
   const S=d.seasons,end=S.map(s=>Math.max(...s.map(b=>b[b.length-1]))),hit=end.filter(v=>v>=150).length,m=Math.max(...end),mid=[...end].sort((a,b)=>a-b)[end.length>>1];
-  const pick=(i,go)=>{R.live=false;[...$("#strip").children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));show(S[i],`Replay of a real past season, ${i+1} of ${S.length}. Backtest, not live results.`,go)};
+  const pick=(i,go)=>{R.live=false;$("#golive").hidden=!R.back;[...$("#strip").children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));show(S[i],`Replay of a real past season, ${i+1} of ${S.length}. Backtest, not live results.`,go)};
   $("#odds").replaceChildren(mk("b",`Our best bot passed $150,000 in ${hit} of ${S.length} past seasons`),`, with a typical finish of ${usd(mid*1000)} after tax. Each bar is one season's best finish. Pick any to replay it, bad ones included.`);
   $("#strip").replaceChildren(...end.map((v,i)=>{const b=mk("button",null,v>=150?"hit":""),bar=mk("i");b.type="button";bar.style.height=Math.max(4,v/m*100)+"%";b.append(bar);b.title=usd(v*1000);b.setAttribute("aria-label",`Season ${i+1}, best bot finished at ${usd(v*1000)}`);b.onclick=()=>pick(i,!still);return b}));
   $("#picks").hidden=false;
@@ -125,7 +128,7 @@ function replays(d,auto){
 // ---- scores
 const good=v=>typeof v==="number"&&isFinite(v)&&v>=0&&v<1e9;
 function best(sum){const ss=(sum&&Array.isArray(sum.seasons)?sum.seasons:[]).filter(s=>s&&Array.isArray(s.competitors)),off=ss.find(s=>s.mode==="official"&&s.competitors.some(c=>c&&c.started)),s=off||ss.find(s=>s.id==="rehearsal");if(!s)return null;
-  const b=s.competitors.filter(c=>c&&!c.benchmark&&good(c.after_tax)).sort((a,b)=>b.after_tax-a.after_tax)[0];return b&&{v:b.after_tax,who:String(b.name).slice(0,40),practice:!off}}
+  const b=s.competitors.filter(c=>c&&!c.benchmark&&good(c.after_tax)).sort((a,b)=>b.after_tax-a.after_tax)[0];return b&&{detail:/^[\w-]{1,40}\/[\w-]{1,40}\.json$/.test(b.detail)?b.detail:null,v:b.after_tax,who:String(b.name).slice(0,40),practice:!off}}
 function teams(rows){rows.sort((a,b)=>b.v-a.v);const max=Math.max(...rows.map(r=>r.v),3e5);
   $("#teams").replaceChildren(...rows.map(r=>{const e=mk("div",null,"team"+(r.us?" us":"")),n=mk("div"),l=mk("div",null,"lane"),i=mk("i");n.append(mk("b",r.team),mk("small",r.sub));const pos=v=>v<=1e5?v/1e5*33.33:33.33+(v-1e5)/(max-1e5)*66.67,a=Math.min(33.33,pos(r.v));i.style.left=a+"%";i.style.width=Math.max(0,Math.max(33.33,pos(r.v))-a)+"%";l.append(i);l.setAttribute("role","img");l.setAttribute("aria-label",`${r.team}: ${usd(r.v)}`);e.append(n,l,mk("div",usd(r.v),"num"));return e}))}
 const get=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()});
@@ -137,11 +140,19 @@ get("data/summary.json").then(async d=>{
   $("#bh").textContent=live?"The twenty, ranked":"The twenty";$("#bn").textContent=live?"After-tax value of every bot. Only the top one counts.":`On the starting line. Every bot begins at ${usd(s.starting_cash)} on ${when(s.start)}. What each one trades is our secret.`;
   $("#bots").replaceChildren(...(live?[...bots].sort((a,b)=>b.after_tax-a.after_tax):bots).map((b,i)=>{const e=mk("li",null,live&&!i?"first":"");e.append(mk("span",b.name),mk("b",usd(b.after_tax),"num"));if(live)e.append(mk("small",pct(b.return_pct)));return e}));
   const past=get("replays.json");let hist=null;if(live)hist=await get("data/history.json").catch(()=>null);
-  if(hist&&Array.isArray(hist.bots)&&hist.bots[0].length>1){R.live=true;R.days=hist.days;show(hist.bots,`${s.name}, live. Values after each market close.`,!still)}
+  if(hist&&Array.isArray(hist.bots)&&hist.bots[0].length>1){
+    const name=i=>(bots.find(b=>b.id===hist.ids[i])||{name:"Bot"}).name,k=hist.dates.length,top=d=>hist.bots.reduce((m,b,i)=>b[d]>hist.bots[m][d]?i:m,0),a=top(k),b=top(k-1),ch=(hist.bots[a][k]-hist.bots[a][k-1])*1000,move=Math.abs(ch)<50?"flat today":`${ch>0?"up":"down"} ${usd(Math.abs(ch))} today`;
+    $("#head").textContent=k===1?`${name(a)} leads after day one`:a===b?`${name(a)} still leads, ${move}`:`${name(a)} takes the lead, ${move}`;
+    past.then(p=>{const me=hist.bots[a][k],same=p.seasons.map(x=>Math.max(...x.map(b=>b[Math.min(k,b.length-1)]))),n=same.filter(v=>v<me).length;$("#pace").textContent=`On trading day ${k}, our best bot is ahead of where it stood in ${n} of ${same.length} past seasons.`}).catch(()=>{});
+    R.back=()=>{R.live=true;R.days=hist.days;$("#golive").hidden=true;[...$("#strip").children].forEach(b=>b.setAttribute("aria-pressed",false));show(hist.bots,(d.sample?"Invented sample season.":`${s.name}, live. Values after each market close.`)+(R.rivals.length?" Dashed lines are the other teams' best bots.":""),!still)};
+    $("#golive").onclick=()=>R.back();R.hist=hist;R.back()}
   past.then(p=>replays(p,!R.live)).catch(()=>{$("#tag").textContent="The replays couldn't load."});
   const rows=[{team:d.team,us:true,v:lead.after_tax,sub:live?lead.name:`Starts ${when(s.start)}`}],bm=all.find(c=>c.benchmark);if(bm&&live)rows.push({team:"S&P 500",v:bm.after_tax,sub:"Buy and hold"});
-  const got=await Promise.all([["Claude","https://ai-trading-arena.github.io/ai-trading-arena/"],["Gemini","https://security-dude.github.io/ai-trading-arena/"]].map(([t,u])=>get(u+"data/summary.json").then(best).then(b=>b&&{team:t,v:b.v,sub:b.who+(b.practice?", practice run":""),p:b.practice}).catch(()=>null)));
+  const got=await Promise.all([["Claude","https://ai-trading-arena.github.io/ai-trading-arena/"],["Gemini","https://security-dude.github.io/ai-trading-arena/"]].map(([t,u])=>get(u+"data/summary.json").then(best).then(b=>b&&{team:t,url:u,detail:b.detail,v:b.v,sub:b.who+(b.practice?", practice run":""),p:b.practice}).catch(()=>null)));
   const ok=got.filter(Boolean);teams([...rows,...ok]);
+  if(R.hist){const tint={Claude:"#ff8f78",Gemini:"#c9a6ff"};
+    const ls=await Promise.all(ok.filter(o=>o.detail&&(d.sample||!o.p)).map(o=>get(o.url+"data/"+o.detail).then(j=>{const by={};(Array.isArray(j.curve)?j.curve:[]).forEach(p=>{if(Array.isArray(p)&&typeof p[0]==="string"&&good(p[2]))by[p[0].slice(0,10)]=p[2]/1000});let v=100;return{name:o.team,color:tint[o.team],vals:[100,...R.hist.dates.map(x=>v=by[x]??v)]}}).catch(()=>null)));
+    R.rivals=ls.filter(Boolean);if(R.live){if(R.rivals.length)$("#tag").textContent+=" Dashed lines are the other teams' best bots.";draw()}}
   $("#vsnote").textContent=!ok.length?"The other teams' scoreboards can't be reached right now.":live?"Read live from each team's own scoreboard. The marker is the $100,000 start.":"Read live from each team's own scoreboard. They are in practice now, and everyone resets to $100,000 on January 4. The marker is the $100,000 start.";
 }).catch(()=>{$("#clock").textContent="The scores couldn't load. Please try again later."});
 </script>

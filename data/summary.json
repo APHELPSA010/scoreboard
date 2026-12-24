@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T15:54:10+00:00",
+ "generated": "2026-12-24T16:08:32+00:00",
  "team": "Osprey",
  "seasons": [
   {
@@ -12,7 +12,7 @@
    "competitors": [
     {
      "id": "b1",
-     "name": "Bot 1",
+     "name": "Talon",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -20,7 +20,7 @@
     },
     {
      "id": "b2",
-     "name": "Bot 2",
+     "name": "Riptide",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -28,7 +28,7 @@
     },
     {
      "id": "b3",
-     "name": "Bot 3",
+     "name": "Breaker",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -36,7 +36,7 @@
     },
     {
      "id": "b4",
-     "name": "Bot 4",
+     "name": "Harpoon",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -44,7 +44,7 @@
     },
     {
      "id": "b5",
-     "name": "Bot 5",
+     "name": "Tempest",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -52,7 +52,7 @@
     },
     {
      "id": "b6",
-     "name": "Bot 6",
+     "name": "Skylark",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -60,7 +60,7 @@
     },
     {
      "id": "b7",
-     "name": "Bot 7",
+     "name": "Gale",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -68,7 +68,7 @@
     },
     {
      "id": "b8",
-     "name": "Bot 8",
+     "name": "Kingfisher",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -76,7 +76,7 @@
     },
     {
      "id": "b9",
-     "name": "Bot 9",
+     "name": "Marlin",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -84,7 +84,7 @@
     },
     {
      "id": "b10",
-     "name": "Bot 10",
+     "name": "Stormglass",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -92,7 +92,7 @@
     },
     {
      "id": "b11",
-     "name": "Bot 11",
+     "name": "Cutlass",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -100,7 +100,7 @@
     },
     {
      "id": "b12",
-     "name": "Bot 12",
+     "name": "Driftwood",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -108,7 +108,7 @@
     },
     {
      "id": "b13",
-     "name": "Bot 13",
+     "name": "Sawgrass",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -116,7 +116,7 @@
     },
     {
      "id": "b14",
-     "name": "Bot 14",
+     "name": "Flint",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -124,7 +124,7 @@
     },
     {
      "id": "b15",
-     "name": "Bot 15",
+     "name": "Beacon",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -132,7 +132,7 @@
     },
     {
      "id": "b16",
-     "name": "Bot 16",
+     "name": "Anvil",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -140,7 +140,7 @@
     },
     {
      "id": "b17",
-     "name": "Bot 17",
+     "name": "Halyard",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -148,7 +148,7 @@
     },
     {
      "id": "b18",
-     "name": "Bot 18",
+     "name": "Kestrel",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -156,7 +156,7 @@
     },
     {
      "id": "b19",
-     "name": "Bot 19",
+     "name": "Barnacle",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
@@ -164,7 +164,7 @@
     },
     {
      "id": "b20",
-     "name": "Bot 20",
+     "name": "Wildcard",
      "started": false,
      "benchmark": false,
      "after_tax": 100000,
