@@ -1,0 +1,176 @@
+{
+ "generated": "2026-12-24T15:46:49+00:00",
+ "team": "Team name TBD",
+ "seasons": [
+  {
+   "id": "season-1",
+   "name": "Season 1",
+   "mode": "official",
+   "start": "2027-01-04T09:30:00-05:00",
+   "end": "2027-04-02T16:00:00-04:00",
+   "starting_cash": 100000,
+   "competitors": [
+    {
+     "id": "b1",
+     "name": "Bot 1",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b2",
+     "name": "Bot 2",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b3",
+     "name": "Bot 3",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b4",
+     "name": "Bot 4",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b5",
+     "name": "Bot 5",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b6",
+     "name": "Bot 6",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b7",
+     "name": "Bot 7",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b8",
+     "name": "Bot 8",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b9",
+     "name": "Bot 9",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b10",
+     "name": "Bot 10",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b11",
+     "name": "Bot 11",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b12",
+     "name": "Bot 12",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b13",
+     "name": "Bot 13",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b14",
+     "name": "Bot 14",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b15",
+     "name": "Bot 15",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b16",
+     "name": "Bot 16",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b17",
+     "name": "Bot 17",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b18",
+     "name": "Bot 18",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b19",
+     "name": "Bot 19",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    },
+    {
+     "id": "b20",
+     "name": "Bot 20",
+     "started": false,
+     "benchmark": false,
+     "after_tax": 100000,
+     "return_pct": 0.0
+    }
+   ]
+  }
+ ]
+}

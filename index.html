@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Scoreboard</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#121614);--card:light-dark(#fff,#1b211e);--ink:light-dark(#18211c,#e9eeea);--mute:light-dark(#5a665f,#9caaa2);--line:light-dark(#dde2de,#303833);--up:light-dark(#0f7048,#5fce9b);--down:light-dark(#b03a2e,#f0897d)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 16px}
+h1{margin:0;font-size:2rem;line-height:1.2;overflow-wrap:anywhere}
+.mute{color:var(--mute)}
+#status{margin:4px 0 24px}
+#sample{background:#ffd34d;color:#231b00;font-weight:700;padding:10px 14px;border-radius:8px;margin-bottom:20px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 24px}
+dl div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+dt{color:var(--mute);font-size:.875rem}
+dd{margin:0;font-size:1.5rem;font-weight:650;font-variant-numeric:tabular-nums}
+.wrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 16px;text-align:right;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+thead th{border-top:0;color:var(--mute);font-size:.875rem;font-weight:500}
+th:first-child{text-align:left;white-space:normal}
+tbody th{font-weight:600}
+.bench th,.bench td{color:var(--mute);font-weight:400}
+.up{color:var(--up)}.down{color:var(--down)}
+footer{margin-top:20px;font-size:.875rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<div id="sample" hidden>SAMPLE: invented numbers, not real results</div>
+<h1 id="team">Scoreboard</h1>
+<p id="status" class="mute" role="status">Loading…</p>
+<dl id="stats" hidden></dl>
+<div class="wrap" id="board" hidden><table>
+<thead><tr><th scope="col">Bot</th><th scope="col">After-tax value</th><th scope="col">Return</th></tr></thead>
+<tbody></tbody></table></div>
+<footer>Pretend money. Every bot starts with $100,000. Values are after estimated taxes and update after the market closes.</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),mk=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+const pct=r=>(r>0?"+":r<0?"\u2212":"")+Math.abs(r*100).toFixed(2)+"%",cls=r=>r>0?"up":r<0?"down":"";
+const day=s=>new Date(s).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"America/New_York"});
+fetch("data/summary.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  const s=d.seasons[0],bots=s.competitors.filter(c=>!c.benchmark),live=bots.some(b=>b.started),avg=bots.reduce((a,b)=>a+b.return_pct,0)/bots.length;
+  document.title=d.team+" scoreboard";$("#team").textContent=d.team;$("#sample").hidden=!d.sample;
+  $("#status").textContent=live?`${s.name}. Updated ${new Date(d.generated).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short",timeZone:"America/New_York"})} ET`:`${s.name} starts ${day(s.start)}`;
+  if(live){
+    const top=bots.reduce((a,b)=>b.return_pct>a.return_pct?b:a),bm=s.competitors.find(c=>c.benchmark);
+    for(const [k,r] of [["Team average",avg],["Best bot",top.return_pct],...(bm?[["S&P 500",bm.return_pct]]:[])]){
+      const x=document.createElement("div");x.append(mk("dt",k),mk("dd",pct(r),cls(r)));$("#stats").append(x)}
+    $("#stats").hidden=false}
+  for(const c of [...s.competitors].sort((a,b)=>b.return_pct-a.return_pct)){
+    const tr=mk("tr","",c.benchmark?"bench":""),h=mk("th",c.name);h.scope="row";
+    tr.append(h,mk("td","$"+c.after_tax.toLocaleString("en-US")),mk("td",live?pct(c.return_pct):"\u2013",live?cls(c.return_pct):""));$("tbody").append(tr)}
+  $("#board").hidden=false;
+}).catch(()=>{$("#status").textContent="The scoreboard couldn't load. Please try again later."});
+</script>
+</body>
+</html>
