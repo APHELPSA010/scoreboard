@@ -67,18 +67,34 @@ section.in{padding-block:64px 0}h2{font-size:clamp(2rem,4vw,2.9rem)}h2+p{color:v
 .work dl{margin:0}.proof{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin:30px 0 0}.work dl div,.proof div{display:grid;grid-template-columns:8.2ch 1fr;gap:18px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
 .work dt,.proof dt{font:600 1.9rem/1 "Barlow Condensed",sans-serif}.work dd,.proof dd{margin:0;color:var(--mute)}
 footer.in{margin-top:72px}footer{padding-block:26px 48px;border-top:1px solid var(--line);color:var(--mute);font-size:.95rem}footer p{max-width:80ch}footer p+p{margin-top:8px}
-@media(max-width:720px){.proof{grid-template-columns:1fr}.gauges div:last-child{grid-column:1/-1}.build{grid-template-columns:minmax(0,1fr)}.gauges{grid-template-columns:1fr 1fr}.gauges div{border-top:1px solid #21495a;margin-top:-1px}.gauges div:nth-child(odd){border-left:0}.work{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:1fr auto}.team .lane{grid-column:1/-1;grid-row:2}#bots{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.pitch{margin-top:26px}.bar{gap:10px 20px}.bar button{margin-left:0}#strip{gap:2px}}
+.ctl{display:flex;align-items:center;gap:10px 14px;padding:4px 20px 12px;flex-wrap:wrap}.ctl button{min-width:92px}.ctl .sq{min-width:44px;width:44px;padding:0;background:none;box-shadow:inset 0 0 0 1px #3b6677;display:grid;place-items:center}.ctl .sq:hover{background:#1d4656}.ctl .sq svg{width:18px;fill:var(--foam)}
+.ctl input{flex:1 1 220px;min-width:0;height:44px;margin:0;accent-color:var(--eye);cursor:pointer}select{font:600 1rem Barlow,sans-serif;color:var(--foam);background:var(--deep2);border:1px solid #3b6677;border-radius:8px;min-height:44px;padding:0 12px;cursor:pointer}select option{background:var(--deep2);color:var(--foam)}
+.pins{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:0 20px 8px}.pins button{display:flex;align-items:center;gap:8px;background:none;color:var(--foam);box-shadow:inset 0 0 0 1px #3b6677;padding:0 14px}.pins button:hover{background:#1d4656}.pins i{width:18px;height:4px;border-radius:2px}.pins p{color:var(--spray);font-size:.95rem}
+#race{cursor:ew-resize;touch-action:pan-y}#heat{touch-action:pan-y;cursor:crosshair}#read{padding:8px 20px 0;color:var(--foam);font-size:1rem;min-height:2.4em}
+#light{display:flex;align-items:center;gap:9px;color:var(--spray);font-size:.95rem}#light i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--spray)}#light.ok i{background:#5fe0a0;box-shadow:0 0 0 4px rgba(95,224,160,.2)}#light.wait i{background:var(--miss);box-shadow:0 0 0 4px rgba(255,143,120,.2)}
+.stat{display:grid;gap:2px;justify-items:end}
+.fore{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px 64px;margin-top:26px;align-items:start}.fore .big{font-size:clamp(4.2rem,11vw,8.2rem);color:var(--win)}.fore p:not(.tag){color:var(--mute)}.fore .big+p:not(.tag){color:var(--ink);font-size:1.15rem}
+#calib{width:100%;height:auto;overflow:visible}#calib text{fill:var(--mute);font:14px Barlow,sans-serif}
+.plot{height:clamp(260px,34vw,360px);touch-action:pan-y;cursor:crosshair}
+.pair{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 20px 8px}.pair span{color:var(--spray)}
+#bots button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}#bots button:hover{text-decoration-color:currentColor}#bots button:focus-visible{outline:3px solid var(--win);outline-offset:3px;border-radius:3px}
+dialog{border:0;padding:0;border-radius:14px;background:var(--deep2);color:var(--foam);width:min(1000px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}dialog::backdrop{background:rgba(4,14,19,.72)}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:20px 20px 4px}.dh h2{margin-right:auto;font-size:2.6rem}.dh .sq{display:grid;place-items:center;width:44px;padding:0;background:none;box-shadow:inset 0 0 0 1px #3b6677}.dh .sq svg{width:18px;fill:var(--foam)}
+.dh p{flex-basis:100%;color:var(--spray)}#brank{height:150px}.six{grid-template-columns:repeat(3,1fr)}.six div:nth-child(3n+1){border-left:0}.six div:nth-child(n+4){border-top:1px solid #21495a}
+@media(max-width:720px){.stat{justify-items:start}.dh h2{flex-basis:100%}.fore{grid-template-columns:minmax(0,1fr)}.six div:nth-child(3n+1){border-left:1px solid #21495a}.six div:nth-child(odd){border-left:0}.gauges.six div:last-child{grid-column:auto}.ctl input{flex-basis:100%;order:9}.proof{grid-template-columns:1fr}.gauges div:last-child{grid-column:1/-1}.build{grid-template-columns:minmax(0,1fr)}.gauges{grid-template-columns:1fr 1fr}.gauges div{border-top:1px solid #21495a;margin-top:-1px}.gauges div:nth-child(odd){border-left:0}.work{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:1fr auto}.team .lane{grid-column:1/-1;grid-row:2}#bots{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.pitch{margin-top:26px}.bar{gap:10px 20px}.bar button{margin-left:0}#strip{gap:2px}}
 </style>
 </head>
 <body>
 <div id="sample" hidden>SAMPLE: the live scores on this page are invented</div>
 <header class="hero"><div class="in">
- <div class="top"><div class="brand"><svg viewBox="2 14 60 36" aria-hidden="true"><path d="M4 25 18 17 32 29 46 17 60 25 46 25 36 36 38 48 32 44 26 48 28 36 18 25z"/></svg><span id="team">Osprey</span></div><p id="clock" role="status"></p></div>
+ <div class="top"><div class="brand"><svg viewBox="2 14 60 36" aria-hidden="true"><path d="M4 25 18 17 32 29 46 17 60 25 46 25 36 36 38 48 32 44 26 48 28 36 18 25z"/></svg><span id="team">Osprey</span></div><div class="stat"><p id="clock" role="status"></p><p id="light" hidden><i></i><span></span></p></div></div>
  <div class="pitch"><h1 id="head">Twenty bots dive. One has to land it.</h1><p id="pace">Each starts with $100,000 of pretend money. Only our best bot counts, so every one takes a different shot.</p></div>
- <div class="stage" id="stage"><div class="bar"><div class="lead"><span>Leader, after tax</span><b class="num" id="lead">$100,000</b></div><div><span>Trading day</span><b class="num" id="dayno">1</b></div><div><span>Bots ahead</span><b class="num" id="ahead">0 of 20</b></div><button id="golive" type="button" hidden>Back to live</button><button id="play" type="button">Pause</button></div>
+ <div class="stage" id="stage"><div class="bar"><div class="lead"><span>Leader, after tax</span><b class="num" id="lead">$100,000</b></div><div><span>Trading day</span><b class="num" id="dayno">1</b></div><div><span>Bots ahead</span><b class="num" id="ahead">0 of 20</b></div><button id="golive" type="button" hidden>Back to live</button></div>
  <canvas id="race" role="img" aria-label="Account value of 20 bots over one season"></canvas>
+ <div class="ctl"><button class="sq" id="back1" type="button" aria-label="Back one day"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12 2v14L3 9zM2 2h2v14H2z"/></svg></button><button id="play" type="button">Pause</button><button class="sq" id="fwd1" type="button" aria-label="Forward one day"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 2v14l9-7zM14 2h2v14h-2z"/></svg></button><input id="seek" type="range" min="0" max="63" step="1" value="0" aria-label="Day of the season"><select id="speed" aria-label="Playback speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>1× speed</option><option value="2">2× speed</option><option value="4">4× speed</option></select></div>
+ <div class="pins"><select id="pinsel" aria-label="Pin a bot to follow it"></select><span id="chips" style="display:contents"></span><p id="pinnote" role="status">Pin up to 4 bots and their lines stay lit.</p></div>
  <div class="sub"><span><b>Every bot, every day.</b> One row per bot, best finish on top.</span><span>Blue is above $100,000, red is below</span></div>
- <canvas id="heat" role="img" aria-label="Heat map of each bot's value on each day"></canvas>
+ <canvas id="heat" role="img" aria-label="Heat map of each bot's value on each day"></canvas><p id="read">Point at a row to read it. Click it to pin that bot.</p>
  <div class="gauges"><div><span>Lead changes</span><b class="num" id="g1">0</b></div><div><span>Gap to second</span><b class="num" id="g2">$0</b></div><div><span>Leader's drop from peak</span><b class="num" id="g3">0%</b></div><div><span>Middle bot</span><b class="num" id="g4">$100,000</b></div><div><span>Biggest gain in a day</span><b class="num" id="g5">0%</b></div></div>
  <p class="tag" id="tag" style="padding-top:12px;border-top:1px solid #21495a">Loading the replays…</p></div>
  <div class="picks" id="picks" hidden><p id="odds"></p><div id="strip" role="group" aria-label="Choose a past season to replay"></div></div>
@@ -87,6 +103,11 @@ footer.in{margin-top:72px}footer{padding-block:26px 48px;border-top:1px solid va
 <section class="in" id="versus"><h2>Best bot against best bot</h2><p id="vsnote">Loading the other teams…</p><div class="teams" id="teams"></div></section>
 <section class="in" id="envsec"><h2>The flight envelope</h2><p>All 460 account paths from the 23 past seasons, laid on top of each other. Brighter means more bots were there that day. The gold lines follow the best bot.</p>
  <div class="stage dark"><canvas id="env" role="img" aria-label="Density of all past account paths, with lines for a poor, typical and strong season's best bot"></canvas><p class="tag" id="envtext" role="status" style="padding-top:10px">Point at the chart to read any day.</p></div></section>
+<section class="in" id="foresec" hidden><h2>Season forecast</h2><p>The chance that our best bot finishes above $150,000 after tax. We take each account as it stands and let it go on the way that bot did in every past season.</p>
+ <div class="fore"><div><div class="num big" id="fnow"></div><p id="fsay"></p><h3 style="margin-top:30px">Can you trust it?</h3><p id="ftrust"></p></div><div><div class="stage" id="fstage" style="color:var(--foam);margin-bottom:28px" hidden><canvas class="plot" id="fplot" role="img" aria-label="Forecast chance after each trading day"></canvas><p class="tag" id="fread" style="padding-top:10px"></p></div>
+ <svg id="calib" viewBox="0 -14 600 284" role="img" aria-label="What the forecast said against what happened in past seasons"></svg></div></div></section>
+<section class="in" id="duel" hidden><h2>Head to head</h2><p>Pick any two bots. The other teams' best bots are in the list too.</p>
+ <div class="stage dark"><div class="pair"><select id="d1" aria-label="First bot"></select><span>against</span><select id="d2" aria-label="Second bot"></select></div><canvas class="plot" id="dplot" role="img" aria-label="Account values of the two chosen bots"></canvas><p class="tag" id="dread" style="padding-top:10px"></p></div></section>
 <section class="in"><h2 id="bh">The twenty</h2><p id="bn"></p><ul id="bots"></ul></section>
 <section class="in"><h2>What it took to pick them</h2>
  <div class="work"><div><div class="num big">164.7M</div><p>trading rules tested on past prices. Not one did better than luck, so we don't claim to predict the market. We built a team that doesn't need to.</p><dl style="margin-top:26px"><div><dt>629</dt><dd>overlapping past seasons simulated for each of 192 candidate bots</dd></div><div><dt>20</dt><dd>picked using seasons before 2018, then checked on later ones</dd></div></dl></div>
@@ -98,8 +119,11 @@ footer.in{margin-top:72px}footer{padding-block:26px 48px;border-top:1px solid va
 <section class="in"><h2>Built to be checked</h2>
  <div class="build"><div><h3>What a trade really costs</h3><p>We priced 1,499 simulated trades against the real quotes of that second. Dots are each year's average cost each way, in hundredths of a percent. Lines show the margin of error.</p><svg id="cost" viewBox="0 0 560 250" role="img" aria-label="Average trading cost by year, 2016 to 2023, from 0.30 to 1.14 hundredths of a percent"></svg></div>
  <div><h3>A trading day, New York time</h3><ol class="dayrun"><li><b>9:20 AM</b><span>The engine wakes up and checks the market calendar.</span></li><li><b>All day</b><span>Every 5 minutes it reads thousands of live prices and values all 20 accounts.</span></li><li><b>4:00 PM</b><span>The market closes. Estimated tax comes off every score.</span></li><li><b>After</b><span>This page updates itself. No one types in a number.</span></li></ol></div></div>
- <dl class="proof"><div><dt>93/93</dt><dd>replays with complete price data matched to the dollar between our research and the trading engine, before trading costs</dd></div><div><dt>95</dt><dd>automated tests, including one that fails if code that could send a real order ever appears</dd></div></dl></section>
+ <dl class="proof"><div><dt>93/93</dt><dd>replays with complete price data matched to the dollar between our research and the trading engine, before trading costs</dd></div><div><dt>96</dt><dd>automated tests, including one that fails if code that could send a real order ever appears</dd></div></dl></section>
 </main>
+<dialog id="bot" aria-labelledby="bname"><div class="dh"><h2 id="bname"></h2><button class="sq" id="bprev" type="button" aria-label="Bot one place higher"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12 2v14L3 9zM2 2h2v14H2z"/></svg></button><button class="sq" id="bnext" type="button" aria-label="Bot one place lower"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 2v14l9-7zM14 2h2v14h-2z"/></svg></button><button id="bclose" type="button">Close</button><p id="bsub"></p></div>
+ <canvas class="plot" id="bplot" role="img" aria-label="This bot's account value, with the other 19 behind it"></canvas><p class="tag" id="bread" style="padding-top:8px"></p>
+ <div class="sub"><span><b>Place among the twenty</b></span></div><canvas id="brank" role="img" aria-label="This bot's place after each trading day"></canvas><div class="gauges six" id="bfacts"></div></dialog>
 <footer class="in"><p>Pretend money, not investment advice. Fills are simulated at market quotes. Values are after estimated tax and will update after the market closes.</p>
 <p>Replays are backtests on real prices from 2018 to 2023, not live results. All 23 separate seasons are shown, in shuffled order, with bot names removed. Most bots lose money in a typical season, and past results don't predict this one.</p></footer>
 <script>
@@ -107,37 +131,70 @@ const $=s=>document.querySelector(s),mk=(t,x,c)=>{const e=document.createElement
 const usd=v=>"$"+Math.round(v).toLocaleString("en-US"),pct=r=>(r>0?"+":r<0?"\u2212":"")+Math.abs(r*100).toFixed(1)+"%",still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const when=s=>new Date(s).toLocaleDateString("en-US",{month:"long",day:"numeric",timeZone:"America/New_York"});
 // ---- the race: series is a list of bots, each a list of daily values in thousands
-const R={rivals:[],s:null,t:0,run:false,last:0,span:9000};
+const R={pins:[],rivals:[],s:null,t:0,run:false,last:0,span:9000};
 const at0=Math.min(1,Math.max(0,+new URLSearchParams(location.search).get("at")||0));
 const cv=$("#race"),cx=cv.getContext("2d");
 function draw(){
   const s=R.s;if(!s)return;
   const W=cv.clientWidth,H=cv.clientHeight,q=devicePixelRatio||1;if(cv.width!==Math.round(W*q)||cv.height!==Math.round(H*q)){cv.width=Math.round(W*q);cv.height=Math.round(H*q)}
   cx.setTransform(q,0,0,q,0,0);cx.clearRect(0,0,W,H);
-  const n=s[0].length-1,N=R.live?R.days:n,riv=R.live?R.rivals:[],L=62,r=R.live?112:74,T=20,B=18,p=R.t*n,k=Math.min(Math.floor(p),n),f=p-k,at=b=>k<n?b[k]+(b[k+1]-b[k])*f:b[n];
+  const n=s[0].length-1,N=R.live?R.days:n,riv=R.live?R.rivals:[],L=62,r=R.live||R.pins.length?112:74,T=20,B=18,p=R.t*n,k=Math.min(Math.floor(p+1e-6),n),f=Math.max(0,p-k),at=b=>k<n?b[k]+(b[k+1]-b[k])*f:b[n];
   const top=Math.max(160,...[...s,...riv.map(v=>v.vals)].map(b=>Math.max(...b)))*1.04,x=d=>L+(W-L-r)*(N?d/N:0),y=v=>H-B-(H-B-T)*Math.max(v,0)/top;
   cx.font="14px Barlow,sans-serif";cx.textBaseline="middle";
   const step=[25,50,100,200].find(u=>top/u<=5)||400;
   for(let v=0;v<=top;v+=step){cx.fillStyle="#8fb3bf";cx.textAlign="right";cx.fillText("$"+v+"K",L-10,y(v));cx.strokeStyle=v===100?"rgba(220,234,238,.55)":"rgba(143,179,191,.16)";cx.lineWidth=1;cx.beginPath();cx.moveTo(L,y(v));cx.lineTo(W-r,y(v));cx.stroke()}
   const now=s.map(at);let lead=0;now.forEach((v,i)=>{if(v>now[lead])lead=i});
   const line=(b,v)=>{cx.beginPath();cx.moveTo(x(0),y(b[0]));for(let d=1;d<=k;d++)cx.lineTo(x(d),y(b[d]));cx.lineTo(x(p),y(v));cx.stroke()};
-  s.forEach((b,i)=>{if(i===lead)return;cx.strokeStyle=now[i]>=100?"rgba(143,199,214,.62)":"rgba(143,179,191,.27)";cx.lineWidth=1.5;line(b,now[i]);cx.fillStyle=cx.strokeStyle;cx.beginPath();cx.arc(x(p),y(now[i]),2.5,0,7);cx.fill()});
+  const pins=R.pins,plain=!pins.length;s.forEach((b,i)=>{if(plain&&i===lead||pins.some(q=>q.b===i))return;cx.strokeStyle=now[i]>=100?"rgba(143,199,214,.62)":"rgba(143,179,191,.27)";cx.lineWidth=1.5;line(b,now[i]);cx.fillStyle=cx.strokeStyle;cx.beginPath();cx.arc(x(p),y(now[i]),2.5,0,7);cx.fill()});
   riv.forEach(v=>{const z=at(v.vals);cx.strokeStyle=cx.fillStyle=v.color;cx.lineWidth=2.5;cx.setLineDash([7,5]);line(v.vals,z);cx.setLineDash([]);v.y=y(z);v.z=z});
-  cx.strokeStyle="#ffc72e";cx.lineWidth=3.5;cx.lineJoin="round";line(s[lead],now[lead]);
+  R.x=px=>Math.max(0,Math.min(n,Math.round((px-L)/(W-L-r)*N)));
+  pins.forEach(q=>{cx.strokeStyle=q.c;cx.lineWidth=3.5;cx.lineJoin="round";line(s[q.b],now[q.b])});
+  if(R.focus&&!pins.some(q=>q.b===R.focus.b)&&(R.focus.b!==lead||!plain)){cx.strokeStyle="#fff";cx.lineWidth=2;cx.setLineDash([2,4]);line(s[R.focus.b],now[R.focus.b]);cx.setLineDash([])}
+  cx.strokeStyle="#ffc72e";cx.lineWidth=3.5;cx.lineJoin="round";if(plain)line(s[lead],now[lead]);
   const X=x(p),Y=y(now[lead]);cx.save();cx.translate(X,Y);cx.scale(.62,.62);cx.translate(-32,-31);cx.fillStyle="#ffc72e";cx.fill(new Path2D("M4 25 18 17 32 29 46 17 60 25 46 25 36 36 38 48 32 44 26 48 28 36 18 25z"));cx.restore();
-  cx.fillStyle="#ffc72e";cx.textAlign="left";cx.font="600 20px 'Barlow Condensed',sans-serif";cx.fillText("$"+Math.round(now[lead])+"K",X+22,Y);
+  cx.fillStyle="#ffc72e";cx.textAlign="left";cx.font="600 20px 'Barlow Condensed',sans-serif";cx.fillText((plain?"":"Leader ")+"$"+Math.round(now[lead])+"K",X+22,Y);
   // rival labels, nudged apart so none overlap
-  cx.font="600 16px 'Barlow Condensed',sans-serif";const used=[Y];[...riv].sort((a,b)=>a.y-b.y).forEach(v=>{let q=v.y;while(used.some(u=>Math.abs(u-q)<19))q+=4;used.push(q);cx.fillStyle=v.color;cx.fillText(v.name+" $"+Math.round(v.z)+"K",X+22,q)});
-  $("#lead").textContent=usd(now[lead]*1000);$("#dayno").textContent=Math.max(k,R.live?1:0)+" of "+(R.live?R.days:n);$("#ahead").textContent=now.filter(v=>v>100).length+" of "+s.length;panel(k);
+  cx.font="600 16px 'Barlow Condensed',sans-serif";const used=[Y];[...riv,...pins.map(q=>({name:who(q.b),color:q.c,y:y(now[q.b]),z:now[q.b]}))].sort((a,b)=>a.y-b.y).forEach(v=>{let q=v.y;while(used.some(u=>Math.abs(u-q)<19))q+=4;used.push(q);cx.fillStyle=v.color;cx.fillText(v.name+" $"+Math.round(v.z)+"K",X+22,q)});
+  $("#lead").textContent=usd(now[lead]*1000);$("#dayno").textContent=Math.max(k,R.live?1:0)+" of "+(R.live?R.days:n);$("#ahead").textContent=now.filter(v=>v>100).length+" of "+s.length;
+  const sk=$("#seek");sk.max=n;sk.value=k;sk.setAttribute("aria-valuetext",`Day ${k}, leader at ${usd(now[lead]*1000)}`);panel(k);
 }
 const fit=c=>{const W=c.clientWidth,H=c.clientHeight,q=devicePixelRatio||1;if(c.width!==Math.round(W*q)||c.height!==Math.round(H*q)){c.width=Math.round(W*q);c.height=Math.round(H*q)}const g=c.getContext("2d");g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);return[g,W,H]};
 const tone=v=>{const z=Math.max(-1,Math.min(1,Math.log2(Math.max(v,1)/100)/1.5)),a=Math.abs(z)**.75,to=z>0?[104,214,240]:[255,122,98],from=[27,66,81];return`rgb(${from.map((c,i)=>Math.round(c+(to[i]-c)*a))})`};
 function facts(s){const n=s[0].length,lead=[],med=[],gain=[0];let ch=[0],pk=[];for(let d=0;d<n;d++){const v=s.map(b=>b[d]),o=[...v].sort((a,b)=>b-a);let l=v.indexOf(o[0]);if(d&&v[lead[d-1]]===o[0])l=lead[d-1];lead.push(l);med.push((o[9]+o[10])/2);if(d){ch.push(ch[d-1]+(d>1&&l!==lead[d-1]?1:0));gain.push(Math.max(gain[d-1],...s.map(b=>b[d-1]>=10?b[d]/b[d-1]-1:0)))}pk.push(Math.max(...s[l].slice(0,d+1)))}
   return{lead,med,ch,gain,pk,rows:s.map((b,i)=>i).sort((a,b)=>s[b][n-1]-s[a][n-1])}}
-function panel(k){const s=R.s,f=R.f,[g,W,H]=fit($("#heat")),N=R.live?R.days:s[0].length-1,L=62,r=R.live?112:74,w=(W-L-r)/N,h=(H-10)/20;
+function panel(k){const s=R.s,f=R.f,[g,W,H]=fit($("#heat")),N=R.live?R.days:s[0].length-1,L=62,r=R.live||R.pins.length?112:74,w=(W-L-r)/N,h=(H-10)/20;
   f.rows.forEach((b,y)=>{for(let d=1;d<=N;d++){g.fillStyle=d<=k?tone(s[b][d]):"rgba(143,179,191,.07)";g.fillRect(L+(d-1)*w,y*h,Math.max(1,w-1),h-1.5)}});
+  R.cell=(px,py,any)=>{const y=Math.floor(py/h),d=Math.floor((px-L)/w)+1;return y>=0&&y<20&&(any||d>=1&&d<=k)?{b:f.rows[y],y,d}:null};
+  R.pins.forEach(q=>{const y=f.rows.indexOf(q.b);g.strokeStyle=g.fillStyle=q.c;g.lineWidth=2;g.strokeRect(L-1,y*h-1,w*N+1,h+.5);g.fillRect(L-7,y*h,5,h-1.5)});
+  if(R.focus){const c=R.focus;g.strokeStyle="#fff";g.lineWidth=1.5;g.strokeRect(L-1,c.y*h-1,w*N+1,h+.5);if(c.d<=k)g.strokeRect(L+(c.d-1)*w-1,c.y*h-1,w+1,h+.5)}
   g.fillStyle="#8fb3bf";g.font="14px Barlow,sans-serif";g.textAlign="right";g.textBaseline="middle";g.fillText("1st",L-10,h/2);g.fillText("20th",L-10,19.5*h);
   const o=s.map(b=>b[k]).sort((a,b)=>b-a);$("#g1").textContent=f.ch[k];$("#g2").textContent=usd((o[0]-o[1])*1000);$("#g3").textContent=pct(o[0]/f.pk[k]-1);$("#g4").textContent=usd(f.med[k]*1000);$("#g5").textContent=pct(f.gain[k])}
+const nth=n=>n+(n%100>10&&n%100<14?"th":["th","st","nd","rd"][n%10]||"th");
+$("#heat").addEventListener("pointermove",e=>point(e));$("#heat").addEventListener("pointerdown",e=>point(e));$("#heat").addEventListener("pointerleave",()=>{R.focus=null;$("#read").textContent="Point at a row to read it. Click it to pin that bot.";draw()});
+function point(e){const c=R.cell&&R.cell(e.offsetX,e.offsetY);if(!c)return;R.focus=c;const b=R.s[c.b],ch=b[c.d-1]>.5?b[c.d]/b[c.d-1]-1:0;$("#read").textContent=`${R.live?R.names[c.b]+", now "+nth(c.y+1):"The bot that finished "+nth(c.y+1)}. Day ${c.d}: ${usd(b[c.d]*1000)}, ${ch?pct(ch)+" that day":"no change that day"}.`;if(!R.run)draw()}
+// ---- pinned bots keep one color each until unpinned or the season changes
+const PIN=["#5fe0a0","#ff9ad5","#68d6f0","#ffffff"],who=b=>R.live?R.names[b]:nth(R.f.rows.indexOf(b)+1);
+function pin(b){const i=R.pins.findIndex(q=>q.b===b);if(i>=0)R.pins.splice(i,1);else if(R.pins.length>=4){$("#pinnote").textContent="Four bots are pinned. Unpin one first.";return}else R.pins.push({b,c:PIN.find(c=>!R.pins.some(q=>q.c===c))});pinbar();draw()}
+function pinbar(){const full=b=>R.live?R.names[b]:`Finished ${nth(R.f.rows.indexOf(b)+1)}`,first=mk("option","Pin a bot…");first.value="";
+  $("#pinsel").replaceChildren(first,...R.f.rows.filter(b=>!R.pins.some(q=>q.b===b)).map(b=>{const o=mk("option",full(b));o.value=b;return o}));
+  $("#chips").replaceChildren(...R.pins.map(q=>{const e=mk("button"),i=mk("i");i.style.background=q.c;e.type="button";e.append(i,full(q.b)+" ×");e.setAttribute("aria-label","Unpin: "+full(q.b));e.onclick=()=>pin(q.b);return e}));
+  $("#pinnote").textContent=R.pins.length?"":"Pin up to 4 bots and their lines stay lit."}
+$("#pinsel").onchange=e=>{if(e.target.value!=="")pin(+e.target.value)};
+$("#heat").addEventListener("click",e=>{const c=R.cell&&R.cell(e.offsetX,e.offsetY,true);if(c)pin(c.b)});
+const seek=d=>{const n=R.s[0].length-1;R.run=false;R.t=Math.max(0,Math.min(n,d))/n;$("#play").textContent=R.t>=1?"Replay":"Play";draw()},day=()=>Math.floor(R.t*(R.s[0].length-1)+1e-6);
+$("#seek").oninput=e=>seek(+e.target.value);$("#back1").onclick=()=>R.s&&seek(Math.ceil(R.t*(R.s[0].length-1)-1e-6)-1);$("#fwd1").onclick=()=>R.s&&seek(day()+1);$("#speed").onchange=e=>R.span=9000/+e.target.value;
+cv.addEventListener("pointerdown",e=>{if(R.x)seek(R.x(e.offsetX))});cv.addEventListener("pointermove",e=>{if(e.buttons&&R.x)seek(R.x(e.offsetX))});
+// ---- one reusable line chart: get() gives {lines:[{v,color,w,dash,label}],N,lo,hi,ticks,mark,read(d)}
+const charts=[];
+function chart(sel,out,get){const c=$(sel);let at=null,pos=null;const go=()=>{const o=get();if(!o||!c.clientWidth)return;const [g,W,H]=fit(c),L=62,r=o.right??96,T=14,B=30,x=d=>L+(W-L-r)*d/o.N,y=v=>H-B-(H-T-B)*(v-o.lo)/(o.hi-o.lo);
+  g.font="14px Barlow,sans-serif";g.textBaseline="middle";o.ticks.forEach(([v,t])=>{g.fillStyle="#8fb3bf";g.textAlign="right";g.fillText(t,L-10,y(v));g.strokeStyle=v===o.mark?"rgba(220,234,238,.55)":"rgba(143,179,191,.16)";g.lineWidth=1;g.beginPath();g.moveTo(L,y(v));g.lineTo(W-r,y(v));g.stroke()});
+  g.fillStyle="#8fb3bf";g.textAlign="center";[1,10,20,30,40,50,60].filter(d=>d<=o.N&&(d!==10||x(10)-x(1)>44)).forEach(d=>g.fillText((d===1?"Day ":"")+d,x(d),H-12));
+  g.lineJoin="round";o.lines.forEach(l=>{g.strokeStyle=l.color;g.lineWidth=l.w;g.setLineDash(l.dash||[]);g.beginPath();l.v.forEach((v,d)=>d?g.lineTo(x(d),y(v)):g.moveTo(x(0),y(v)));g.stroke()});g.setLineDash([]);
+  g.font="600 16px 'Barlow Condensed',sans-serif";g.textAlign="left";const used=[];o.lines.filter(l=>l.label).sort((a,b)=>b.v.at(-1)-a.v.at(-1)).forEach(l=>{let q=y(l.v.at(-1));while(used.some(u=>Math.abs(u-q)<19))q+=4;used.push(q);g.fillStyle=l.color;g.fillText(l.label,x(l.v.length-1)+8,q)});
+  const n=o.lines[0].v.length-1;pos=px=>Math.max(0,Math.min(n,Math.round((px-L)/(W-L-r)*o.N)));if(at!=null){at=Math.min(at,n);g.strokeStyle="rgba(255,255,255,.7)";g.lineWidth=1;g.beginPath();g.moveTo(x(at),T);g.lineTo(x(at),H-B);g.stroke()}
+  if(out)$(out).textContent=o.read(at)};
+  ["pointermove","pointerdown"].forEach(t=>c.addEventListener(t,e=>{if(pos){at=pos(e.offsetX);go()}}));c.addEventListener("pointerleave",()=>{at=null;go()});charts.push(go);return go}
+const money=(vs)=>{const m=Math.max(120,...vs.flat())*1.06,s=[25,50,100,200].find(u=>m/u<=5)||400,t=[];for(let v=0;v<=m;v+=s)t.push([v,"$"+v+"K"]);return{lo:0,hi:m,ticks:t,mark:100}};
 // ---- all past paths at once
 const E={};
 function envelope(){if(!E.S)return;const [g,W,H]=fit($("#env")),L=62,r=20,T=16,B=30,n=63,lo=Math.log2(5),hi=Math.log2(760),x=d=>L+(W-L-r)*d/n,y=v=>H-B-(H-T-B)*(Math.log2(Math.max(5,v))-lo)/(hi-lo),rows=64,cw=(W-L-r)/n;
@@ -157,9 +214,9 @@ document.querySelectorAll(".track").forEach(t=>{const i=mk("i"),b=mk("b");i.styl
   D.forEach(([m,e],i)=>{const x=70+i*64;g("line",{x1:x,x2:x,y1:y(m-e),y2:y(m+e),stroke:"var(--bar)","stroke-width":3,"stroke-linecap":"round"});g("circle",{cx:x,cy:y(m),r:7,fill:"var(--win)"});g("text",{x:x+12,y:y(m)+5},m.toFixed(2));g("text",{x,y:236,"text-anchor":"middle"},String(2016+i))})}
 function tick(ts){if(!R.run)return;R.t=Math.min(1,R.t+(R.last?ts-R.last:0)/R.span);R.last=ts;draw();if(R.t<1)requestAnimationFrame(tick);else{R.run=false;$("#play").textContent="Replay"}}
 function start(){R.run=true;R.last=0;$("#play").textContent="Pause";requestAnimationFrame(tick)}
-function show(s,text,go){R.s=s;R.f=facts(s);if(at0)go=false;R.t=go?0:at0||1;R.run=false;$("#tag").textContent=text;$("#play").textContent=go?"Pause":"Replay";draw();if(go)start()}
+function show(s,text,go){if(R.s!==s){R.pins=[];R.focus=null}R.s=s;R.f=facts(s);pinbar();if(at0)go=false;R.t=go?0:at0||1;R.run=false;$("#tag").textContent=text;$("#play").textContent=go?"Pause":"Replay";draw();if(go)start()}
 $("#play").onclick=()=>{if(R.run){R.run=false;$("#play").textContent="Play";return}if(R.t>=1)R.t=0;start()};
-const again=()=>{draw();envelope()};addEventListener("resize",again);document.fonts.ready.then(again);
+const again=()=>{draw();envelope();charts.forEach(f=>f())};addEventListener("resize",again);document.fonts.ready.then(again);
 // ---- past seasons
 function replays(d,auto){
   const S=d.seasons,end=S.map(s=>Math.max(...s.map(b=>b[b.length-1]))),hit=end.filter(v=>v>=150).length,m=Math.max(...end),mid=[...end].sort((a,b)=>a-b)[end.length>>1];
@@ -169,6 +226,35 @@ function replays(d,auto){
   $("#picks").hidden=false;setEnv(S);
   // open on the season closest to the typical finish, not the best one
   if(auto)pick(end.indexOf(mid),!still)}
+// ---- engine light: are the scores as fresh as the market calendar says they should be?
+function light(live,h,s){const e=$("#light"),say=(c,t)=>{e.className=c;e.lastChild.textContent=t;e.hidden=false},short=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+  if(!live)return say("",`Engine standing by. First scores after the close on ${when(s.start)}.`);if(!h||!h.cal||!h.dates.length)return say("wait","Waiting for the first scores");
+  const go=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value])),t=`${p.year}-${p.month}-${p.day}`,done=h.cal.filter(d=>d<t||d===t&&+p.hour*60+ +p.minute>=990),due=done.at(-1),have=h.dates.at(-1),ran=h.ran.filter(Boolean).length;
+    if(due&&due>have)say("wait",`Waiting for the ${short(due)} scores`);else say("ok",`${have===h.cal.at(-1)?"Season finished":"Scores current through "+short(have)}. Engine ran ${ran} of ${h.ran.length} days.`)};go();setInterval(go,60000)}
+// ---- season forecast
+function forecast(q,h){const c=h&&h.chance,now=c?c.at(-1):q.start,p=v=>v>=.995&&v<1?"over 99%":v<=.005&&v>0?"under 1%":Math.round(v*100)+"%";$("#foresec").hidden=false;$("#fnow").textContent=p(now);
+  $("#fsay").textContent=c?`after ${h.dates.length} of ${h.days} trading days. It was ${p(c[0])} at the start.`:"before the first trade. It will update after every close from January 4.";
+  if(c){$("#fstage").hidden=false;chart("#fplot","#fread",()=>({N:h.days,lo:0,hi:1,right:60,mark:.5,ticks:[0,.25,.5,.75,1].map(v=>[v,Math.round(v*100)+"%"]),lines:[{v:c,color:"#ffc72e",w:3.5,label:p(now)}],read:d=>d==null?"Point at the chart to read any day.":d?`After day ${d}: ${p(c[d])}.`:`At the start: ${p(c[0])}.`}))()}
+  $("#ftrust").textContent=`We tested it on ${q.seasons} overlapping past season starts, each one forecast only from seasons that don't overlap it. Dots on the line mean the forecast was right on average. Bigger dots hold more forecasts. Its average squared error was ${q.error[0].toFixed(3)}, against ${q.error[1].toFixed(3)} for always quoting the past average. It is barely better than that average until about day 40, and when it gave a low number, it was too gloomy.`;
+  const N="http://www.w3.org/2000/svg",g=(t,a,x)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;$("#calib").append(e)},x=v=>60+v*520,y=v=>216-v*200,m=Math.max(...q.bins.map(b=>b[2]));
+  [0,.5,1].forEach(v=>{g("line",{x1:60,x2:580,y1:y(v),y2:y(v),stroke:"var(--line)"});g("text",{x:50,y:y(v)+5,"text-anchor":"end"},v*100+"%");g("text",{x:x(v),y:238,"text-anchor":"middle"},v*100+"%")});g("line",{x1:x(0),y1:y(0),x2:x(1),y2:y(1),stroke:"var(--bar)","stroke-width":2,"stroke-dasharray":"6 5"});
+  q.bins.forEach(([a,b,k])=>g("circle",{cx:x(a),cy:y(b),r:5+9*Math.sqrt(k/m),fill:"var(--win)"}));g("text",{x:320,y:262,"text-anchor":"middle"},"What the forecast said");g("text",{x:60,y:2},"How often it happened")}
+// ---- one bot's record, opened by its name in the address (#talon)
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+function season(){const h=R.hist,n=h.dates.length,rank=h.bots.map((b,i)=>b.map((v,d)=>1+h.bots.filter((o,j)=>o[d]>v||o[d]===v&&j<i).length)),dlg=$("#bot");let cur=0;
+  const val=chart("#bplot","#bread",()=>{const b=h.bots[cur];return{...money(h.bots),N:h.days,lines:[b,...h.bots.filter(o=>o!==b)].map((v,i)=>({v,color:i?"rgba(143,179,191,.3)":"#ffc72e",w:i?1.2:3.5,label:i?null:usd(v.at(-1)*1000)})).sort((a,b)=>a.w-b.w),read:d=>d==null?"Point at the chart to read any day. The thin lines are the other bots.":d?`Day ${d}, ${when(h.dates[d-1]+"T17:00:00Z")}: ${usd(b[d]*1000)}, ${nth(rank[cur][d])} of 20.`:"The start: $100,000."}}),
+  rk=chart("#brank",null,()=>({N:h.days,lo:-20.5,hi:-.5,ticks:[[-1,"1st"],[-10,"10th"],[-20,"20th"]],lines:[{v:rank[cur].map((v,d)=>-(d?v:rank[cur][1])),color:"#ffc72e",w:3,label:nth(rank[cur][n])}]}));
+  const open=i=>{cur=i;const b=h.bots[i],ch=b.slice(1).map((v,d)=>(v-b[d])*1000),hi=Math.max(...ch),lo=Math.min(...ch),on=v=>v?` on day ${ch.indexOf(v)+1}`:"";let pk=b[0],dd=0;b.forEach(v=>{pk=Math.max(pk,v);dd=Math.min(dd,v/pk-1)});
+    $("#bname").textContent=R.names[i];$("#bsub").textContent=`${nth(rank[i][n])} of 20 at ${usd(b[n]*1000)}, ${pct(b[n]/100-1)} after tax. What it trades is our secret.`;
+    $("#bfacts").replaceChildren(...[["Best day"+on(hi),hi>0?"+"+usd(hi):"$0"],["Worst day"+on(lo),lo<0?"\u2212"+usd(-lo):"$0"],["Days in the lead",`${b.slice(1).filter((v,d)=>h.bots.every((o,j)=>j===i||o[d+1]<v)).length} of ${n}`],["Highest value",usd(Math.max(...b)*1000)],["Biggest drop from a peak",pct(dd)],["Days up, days down",`${ch.filter(v=>v>0).length}, ${ch.filter(v=>v<0).length}`]].map(([a,v])=>{const e=mk("div");e.append(mk("span",a),mk("b",v,"num"));return e}));
+    if(!dlg.open)dlg.showModal();val();rk()},
+  step=k=>{const r=rank[cur][n]+k,i=rank.findIndex(v=>v[n]===(r<1?20:r>20?1:r));location.replace("#"+slug(R.names[i]))},
+  route=()=>{const i=R.names.findIndex(x=>"#"+slug(x)===location.hash);if(i>=0)open(i);else if(dlg.open)dlg.close()};
+  $("#bprev").onclick=()=>step(-1);$("#bnext").onclick=()=>step(1);$("#bclose").onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};dlg.onclose=()=>{if(location.hash)history.replaceState(null,"",location.pathname+location.search)};addEventListener("hashchange",route);route()}
+// ---- any two bots
+function duel(){const h=R.hist,n=h.dates.length,P=[...h.bots.map((v,i)=>({name:R.names[i],v})).sort((a,b)=>b.v[n]-a.v[n]),...R.rivals.map(r=>({name:r.name+"'s best bot",v:r.vals}))],A=$("#d1"),B=$("#d2");
+  [A,B].forEach((e,j)=>{e.replaceChildren(...P.map((p,i)=>{const o=mk("option",p.name);o.value=i;return o}));e.value=j?(P.length>20?20:1):0});$("#duel").hidden=false;
+  const go=chart("#dplot","#dread",()=>{const a=P[A.value],b=P[B.value];return{...money([a.v,b.v]),N:h.days,right:130,lines:[{v:a.v,color:"#ffc72e",w:3.5,label:a.name},{v:b.v,color:"#68d6f0",w:3,label:b.name}],read:d=>{const k=d??n,g=(a.v[k]-b.v[k])*1000,w=g>=0?a:b,up=a.v.slice(1).filter((v,i)=>v>b.v[i+1]).length;if(a===b)return"Pick two different bots.";return(d==null?"Now":d?`Day ${d}`:"The start")+": "+(Math.abs(g)<50?"level.":`${w.name} ahead by ${usd(Math.abs(g))}.`)+(d==null?` ${a.name} finished ahead on ${up} of ${n} days.`:"")}}});A.onchange=B.onchange=go;go()}
 // ---- scores
 const good=v=>typeof v==="number"&&isFinite(v)&&v>=0&&v<1e9;
 function best(sum){const ss=(sum&&Array.isArray(sum.seasons)?sum.seasons:[]).filter(s=>s&&Array.isArray(s.competitors)),off=ss.find(s=>s.mode==="official"&&s.competitors.some(c=>c&&c.started)),s=off||ss.find(s=>s.id==="rehearsal");if(!s)return null;
@@ -181,22 +267,23 @@ get("data/summary.json").then(async d=>{
   document.title=d.team+": 20 bots, one shot";$("#team").textContent=d.team;$("#sample").hidden=!d.sample;
   if(live)$("#clock").textContent=`${s.name} is live. Updated ${new Date(d.generated).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short",timeZone:"America/New_York"})} ET`;
   else{const go=()=>{const z=Math.max(0,new Date(s.start)-Date.now()),h=z/36e5;$("#clock").replaceChildren(`${s.name} starts in `,mk("b",`${Math.floor(h/24)}d ${Math.floor(h%24)}h ${Math.floor(h*60%60)}m`))};go();setInterval(go,30000)}
-  $("#bh").textContent=live?"The twenty, ranked":"The twenty";$("#bn").textContent=live?"After-tax value of every bot. Only the top one counts.":`On the starting line. Every bot begins at ${usd(s.starting_cash)} on ${when(s.start)}. What each one trades is our secret.`;
-  $("#bots").replaceChildren(...(live?[...bots].sort((a,b)=>b.after_tax-a.after_tax):bots).map((b,i)=>{const e=mk("li",null,live&&!i?"first":"");e.append(mk("span",b.name),mk("b",usd(b.after_tax),"num"));if(live)e.append(mk("small",pct(b.return_pct)));return e}));
+  $("#bh").textContent=live?"The twenty, ranked":"The twenty";$("#bn").textContent=live?"After-tax value of every bot. Only the top one counts. Choose a name for its full record.":`On the starting line. Every bot begins at ${usd(s.starting_cash)} on ${when(s.start)}. What each one trades is our secret.`;
+  $("#bots").replaceChildren(...(live?[...bots].sort((a,b)=>b.after_tax-a.after_tax):bots).map((b,i)=>{const e=mk("li",null,live&&!i?"first":""),nm=mk(live?"button":"span",b.name);if(live){nm.type="button";nm.onclick=()=>{if(R.names)location.hash=slug(b.name)}}e.append(nm,mk("b",usd(b.after_tax),"num"));if(live)e.append(mk("small",pct(b.return_pct)));return e}));
   const past=get("replays.json");let hist=null;if(live)hist=await get("data/history.json").catch(()=>null);
   if(hist&&Array.isArray(hist.bots)&&hist.bots[0].length>1){
     const name=i=>(bots.find(b=>b.id===hist.ids[i])||{name:"Bot"}).name,k=hist.dates.length,top=d=>hist.bots.reduce((m,b,i)=>b[d]>hist.bots[m][d]?i:m,0),a=top(k),b=top(k-1),ch=(hist.bots[a][k]-hist.bots[a][k-1])*1000,move=Math.abs(ch)<50?"flat today":`${ch>0?"up":"down"} ${usd(Math.abs(ch))} today`;
     $("#head").textContent=k===1?`${name(a)} leads after day one`:a===b?`${name(a)} still leads, ${move}`:`${name(a)} takes the lead, ${move}`;
     past.then(p=>{const me=hist.bots[a][k],same=p.seasons.map(x=>Math.max(...x.map(b=>b[Math.min(k,b.length-1)]))),n=same.filter(v=>v<me).length;$("#pace").textContent=`On trading day ${k}, our best bot is ahead of where it stood in ${n} of ${same.length} past seasons.`}).catch(()=>{});
     R.back=()=>{R.live=true;R.days=hist.days;$("#golive").hidden=true;[...$("#strip").children].forEach(b=>b.setAttribute("aria-pressed",false));show(hist.bots,(d.sample?"Invented sample season.":`${s.name}, live. Values after each market close.`)+(R.rivals.length?" Dashed lines are the other teams' best bots.":""),!still)};
-    $("#golive").onclick=()=>R.back();R.hist=hist;R.back()}
+    $("#golive").onclick=()=>R.back();R.hist=hist;R.names=hist.ids.map((_,i)=>name(i));R.back();season()}
+  light(live,hist,s);get("forecast.json").then(q=>forecast(q,hist)).catch(()=>{});
   past.then(p=>replays(p,!R.live)).catch(()=>{$("#tag").textContent="The replays couldn't load."});
   const rows=[{team:d.team,us:true,v:lead.after_tax,sub:live?lead.name:`Starts ${when(s.start)}`}],bm=all.find(c=>c.benchmark);if(bm&&live)rows.push({team:"S&P 500",v:bm.after_tax,sub:"Buy and hold"});
   const got=await Promise.all([["Claude","https://ai-trading-arena.github.io/ai-trading-arena/"],["Gemini","https://security-dude.github.io/ai-trading-arena/"]].map(([t,u])=>get(u+"data/summary.json").then(best).then(b=>b&&{team:t,url:u,detail:b.detail,v:b.v,sub:b.who+(b.practice?", practice run":""),p:b.practice}).catch(()=>null)));
   const ok=got.filter(Boolean);teams([...rows,...ok]);
   if(R.hist){const tint={Claude:"#ff8f78",Gemini:"#c9a6ff"};
     const ls=await Promise.all(ok.filter(o=>o.detail&&(d.sample||!o.p)).map(o=>get(o.url+"data/"+o.detail).then(j=>{const by={};(Array.isArray(j.curve)?j.curve:[]).forEach(p=>{if(Array.isArray(p)&&typeof p[0]==="string"&&good(p[2]))by[p[0].slice(0,10)]=p[2]/1000});let v=100;return{name:o.team,color:tint[o.team],vals:[100,...R.hist.dates.map(x=>v=by[x]??v)]}}).catch(()=>null)));
-    R.rivals=ls.filter(Boolean);if(R.live){if(R.rivals.length)$("#tag").textContent+=" Dashed lines are the other teams' best bots.";draw()}}
+    R.rivals=ls.filter(Boolean);if(R.live){if(R.rivals.length)$("#tag").textContent+=" Dashed lines are the other teams' best bots.";draw()}duel()}
   $("#vsnote").textContent=!ok.length?"The other teams' scoreboards can't be reached right now.":live?"Read live from each team's own scoreboard. The marker is the $100,000 start.":"Read live from each team's own scoreboard. They are in practice now, and everyone resets to $100,000 on January 4. The marker is the $100,000 start.";
 }).catch(()=>{$("#clock").textContent="The scores couldn't load. Please try again later."});
 </script>
